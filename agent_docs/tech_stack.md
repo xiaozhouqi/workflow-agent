@@ -1,4 +1,4 @@
-# Tech Stack — All-In-Agent
+# Tech Stack — workflow-agent
 ## Languages and runtime
 - TypeScript (erasable TS only, Node strip-only mode per the pi framework rules), running on Node.
 - Single-process control plane; local single-user; no Docker.
@@ -54,9 +54,9 @@
 - Check: `npm run check` (full output). Tests: `./test.sh` for the repo's non-e2e suite; specific
   tests via vitest CLI from the package root. Per framework rules: no `npm run build`/`npm test`
   unless asked.
-- Assistant: DeepSeek Harness, consuming `AGENTS.md` (appended All-In-Agent section).
+- Assistant: DeepSeek Harness, consuming `AGENTS.md` (appended workflow-agent section).
 ## Version pins / verification notes
-- Framework selection facts verified from `research-All-In-Agent.md` (Pi as runtime + external engine;
+- Framework selection facts verified from `research-workflow-agent.md` (Pi as runtime + external engine;
   8 built-in tools; Mode A sequential execution; `tool_call` hook `{block, reason}`).
 - Pricing / quota / retention / preview-status facts: **last verified 2026-11-27**; re-verify before
   shipping anything dependent on them.

@@ -1,8 +1,8 @@
-已按开发者版模板生成。文档如下，可直接保存为 `PRD-All-In-Agent-MVP.md`。
+已按开发者版模板生成。文档如下，可直接保存为 `PRD-workflow-agent-MVP.md`。
 ````markdown
-# Product Requirements Document: All-In-Agent MVP
+# Product Requirements Document: workflow-agent MVP
 ## Executive Summary
-**Product:** All-In-Agent
+**Product:** workflow-agent
 **Version:** MVP (1.0)
 **Document Status:** Draft — Ready for Technical Design
 **Last Updated:** 2026-11-27
@@ -291,7 +291,7 @@ MVP 最低要求：
 ## Handoff Context
 <!-- Machine-readable summary for the next workflow step. Do not delete; the next prompt in the workflow reads this block. -->
 - Stage: prd
-- App name: All-In-Agent
+- App name: workflow-agent
 - User level: B
 - Target platform: Desktop app (Electron default, Tauri backup), local build, no Docker
 - Budget: Token 无限；API 按用量计费；具体月度金额 TBD
@@ -301,13 +301,13 @@ MVP 最低要求：
 - Constraints: 零/最小核心 Agent 框架源码修改；全开源栈；本地桌面；不用 Docker；mock API 且接口可扩展；token 无限；无正式合规要求但需数据安全与提示注入防护；MVP 单用户
 - Decisions: Pi Agent 官方 TypeScript；LangGraph TS；`WorkflowProvider` 抽象；Enter 即显式提交确认；LangGraph interrupt/resume；`tool_call` RBAC；禁用宽泛内置工具；MCP-ready 工具边界，完整 MCP Gateway P1；Electron 默认
 - Open questions: 真实系统 API 契约；目标 OS/签名；LangGraph TS checkpointer 选型；MCP Gateway P1 边界；API provider 数据保留设置；审计日志保留周期
-- Source files: Research status Researched with sources. 本报告基.txt → agent_docs/PRD-All-In-Agent-MVP.md
+- Source files: Research status Researched with sources. 本报告基.txt → agent_docs/PRD-workflow-agent-MVP.md
 ---
 ```json
 {
   "schemaVersion": 1,
   "documentType": "prd",
-  "appName": "All-In-Agent",
+  "appName": "workflow-agent",
   "oneLiner": "让新手在 AI 助手引导下完成业务流程处理",
   "targetUsers": "不熟悉具体业务流程的新手业务执行者（MVP 为单用户本地桌面）",
   "phase": "Foundation",
@@ -349,7 +349,7 @@ MVP 最低要求：
 ````
 已按开发者模板完成，关键点已落进 PRD：**Enter 即显式确认**、**mock 但 `WorkflowProvider` 可替换**、**Electron 本地桌面、不用 Docker**、**Pi Agent TS + LangGraph TS**、**跨会话恢复**。研究中的不确定项保留在 Open Questions，没有升级为事实。
 1. **审阅 PRD**：重点看 P0 功能、`Out of Scope (Not in MVP)`、成功指标是否符合你的预期。
-2. **保存** `PRD-All-In-Agent-MVP.md`（含 Handoff Context 与末尾 JSON），最终位置 `agent_docs/PRD-All-In-Agent-MVP.md`。
+2. **保存** `PRD-workflow-agent-MVP.md`（含 Handoff Context 与末尾 JSON），最终位置 `agent_docs/PRD-workflow-agent-MVP.md`。
 3. **进入 Part 3**：在你选择的聊天中粘贴完整 `part3-tech-design-mvp.md` 提示词，并附上本 PRD；可另附研究报告。新聊天即可，不假设历史会话或仓库访问。
 ```text
 Use the attached PRD and its Handoff Context to create my technical design with the full Part 3 prompt I have supplied. Reuse my existing answers and preserve the agreed scope, budget, timeline, and constraints. Ask for missing technical decisions. Do not assume access to my previous chat or project files that I have not provided.

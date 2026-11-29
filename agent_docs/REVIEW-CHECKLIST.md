@@ -1,5 +1,5 @@
-# REVIEW-CHECKLIST.md — All-In-Agent
-> Checklist for reviewing changes to the All-In-Agent product. Tailored to this project; not generic.
+# REVIEW-CHECKLIST.md — workflow-agent
+> Checklist for reviewing changes to the workflow-agent product. Tailored to this project; not generic.
 > Sources: PRD NFR/DoD, Tech Design §3/§5/§7, and the pi framework rules (for framework internals).
 ## Scope integrity
 - [ ] Change does not exceed the agreed feature scope (plan was approved before implementation).

@@ -160,22 +160,22 @@ For release preparation, publishing, verification, or recovery, load and follow 
 
 If the user's instructions conflict with any rule in this document, ask for explicit confirmation before overriding. Only then execute their instructions.
 
-# All-In-Agent — Build Instructions (appended per user request)
+# workflow-agent — Build Instructions (appended per user request)
 
-> Appended to the pi framework's own `AGENTS.md` at the user's request. The `# Development Rules` section above governs the pi framework itself. This section governs building the **All-In-Agent** product that runs on top of / alongside the pi framework. Where this section conflicts with the development rules above for product code, this section and the linked PRD + Tech Design are authoritative for the product; the framework rules remain authoritative for pi framework internals (`packages/*`).
+> Appended to the pi framework's own `AGENTS.md` at the user's request. The `# Development Rules` section above governs the pi framework itself. This section governs building the **workflow-agent** product that runs on top of / alongside the pi framework. Where this section conflicts with the development rules above for product code, this section and the linked PRD + Tech Design are authoritative for the product; the framework rules remain authoritative for pi framework internals (`packages/*`).
 
 ## What this project is
 
-- **All-In-Agent**: an AI assistant that guides a novice user through a real business workflow. MVP is a  camera-domain test assistant: user submits a stability-test task, the assistant collects required  fields, validates them, runs the workflow with human-in-the-loop approvals, and reports results.
-- Authoritative scope (user-confirmed 2026-11-27): the **Tech Design** `agent_docs/tech-All-In-Agent.md`.  The PRD `agent_docs/PRD-All-In-Agent-MVP.md` provides product/vision background; its superseded specifics  (Electron-only control plane internals, mock-only WorkflowProvider, Enter-only confirmation) are  not the build target. Where they conflict, Tech Design wins.
+- **workflow-agent**: an AI assistant that guides a novice user through a real business workflow. MVP is a  camera-domain test assistant: user submits a stability-test task, the assistant collects required  fields, validates them, runs the workflow with human-in-the-loop approvals, and reports results.
+- Authoritative scope (user-confirmed 2026-11-27): the **Tech Design** `agent_docs/tech-workflow-agent.md`.  The PRD `agent_docs/PRD-workflow-agent-MVP.md` provides product/vision background; its superseded specifics  (Electron-only control plane internals, mock-only WorkflowProvider, Enter-only confirmation) are  not the build target. Where they conflict, Tech Design wins.
 
 ## Reference files (in this repo)
 
-- `agent_docs/PRD-All-In-Agent-MVP.md` — product requirements (background, product constraints)
-- `agent_docs/tech-All-In-Agent.md` — architecture/spec (authoritative build target)
-- `agent_docs/research-All-In-Agent.md` — framework-selection research (background)
+- `agent_docs/PRD-workflow-agent-MVP.md` — product requirements (background, product constraints)
+- `agent_docs/tech-workflow-agent.md` — architecture/spec (authoritative build target)
+- `agent_docs/research-workflow-agent.md` — framework-selection research (background)
 - `agent_docs/MEMORY.md` — decisions, progress, open questions (update after each session)
-- `agent_docs/REVIEW-CHECKLIST.md` - Checklist for reviewing changes to the All-In-Agent product (check after each generation)
+- `agent_docs/REVIEW-CHECKLIST.md` - Checklist for reviewing changes to the workflow-agent product (check after each generation)
 - `agent_docs/project_brief.md`, `agent_docs/tech_stack.md`, `agent_docs/testing.md`,  `agent_docs/code_patterns.md`, `agent_docs/product_requirements.md` — supporting setup docs
 
 ## Target architecture (from Tech Design)

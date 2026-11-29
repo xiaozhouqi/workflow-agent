@@ -1,4 +1,4 @@
-# Testing — All-In-Agent
+# Testing — workflow-agent
 
 > 
 > The AI checks below are the acceptance bar for the 8-scenario eval derived from the PRD and carried

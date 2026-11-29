@@ -1,4 +1,4 @@
-# Project Brief — All-In-Agent
+# Project Brief — workflow-agent
 
 ## One-liner
 
@@ -11,9 +11,9 @@ submitting and running test tasks.
 - The user has a camera-domain test scenario: a novice business user needs an AI that understands the
   task ("run a stability test on these files"), collects the required fields, validates them, runs the
   workflow with human approval at gateways, and reports back.
-- The product name (from the supplied docs) is **All-In-Agent**. The supporting docs are
-  `agent_docs/PRD-All-In-Agent-MVP.md` (product/vision), `agent_docs/tech-All-In-Agent.md` (authoritative
-  architecture), and `agent_docs/research-All-In-Agent.md` (framework selection).
+- The product name (from the supplied docs) is **workflow-agent**. The supporting docs are
+  `agent_docs/PRD-workflow-agent-MVP.md` (product/vision), `agent_docs/tech-workflow-agent.md` (authoritative
+  architecture), and `agent_docs/research-workflow-agent.md` (framework selection).
 
 ## Scope authority
 

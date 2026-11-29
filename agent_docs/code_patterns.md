@@ -1,4 +1,4 @@
-# Code Patterns — All-In-Agent
+# Code Patterns — workflow-agent
 
 > 
 > Real conventions for this codebase, distilled from the Tech Design and the pi framework rules.

@@ -1,5 +1,5 @@
-# Product Requirements — All-In-Agent (summary)
-> Full source of truth: `agent_docs/PRD-All-In-Agent-MVP.md` (Version 1.0, owner: individual
+# Product Requirements — workflow-agent (summary)
+> Full source of truth: `agent_docs/PRD-workflow-agent-MVP.md` (Version 1.0, owner: individual
 > developer). This page is a condensed reference for the coding assistant so it can stay oriented
 > without re-reading the full PRD on every turn. If anything here conflicts with the PRD, the PRD wins.
 ## Audience and job

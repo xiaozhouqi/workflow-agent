@@ -1,4 +1,4 @@
-# MEMORY.md — All-In-Agent Working Notes
+# MEMORY.md — workflow-agent Working Notes
 > Keep this file current. It records current milestone, decisions, progress, and open questions.
 > Hard rules live in `AGENTS.md` (and the linked PRD/Tech Design); here is the moving state.
 > Update after each working session; archive old content under "History" rather than deleting.
@@ -12,11 +12,11 @@
 - [x] Risk 3 · Workflow generator scope: DECIDED — MVP hand-writes the 3 graphs first; the YAML→TS generator implementation is deferred. DSL design references `langgraph-declarative` (see Decisions); TS MVP prototype compiler planned, not started.
 
 ## Project facts (agreed)
-- Product: All-In-Agent — an AI assistant that guides a novice user through a real business workflow.
+- Product: workflow-agent — an AI assistant that guides a novice user through a real business workflow.
 - MVP: camera-domain test assistant. First flow: stability-test task submission
   (`stress_test` workflow), then `red_line` (stops at human review, never auto-approve) and `regression`.
-- Scope authority (user-confirmed 2026-11-27): **Tech Design** (`agent_docs/tech-All-In-Agent.md`).
-  PRD (`agent_docs/PRD-All-In-Agent-MVP.md`) is product/vision background. Superseded by Tech Design:
+- Scope authority (user-confirmed 2026-11-27): **Tech Design** (`agent_docs/tech-workflow-agent.md`).
+  PRD (`agent_docs/PRD-workflow-agent-MVP.md`) is product/vision background. Superseded by Tech Design:
   Electron-only control-plane internals, mock-only WorkflowProvider, Enter-only confirmation.
 - Assistant integration: **DeepSeek Harness** reads `AGENTS.md` (appended section). No CLAUDE.md /
   .cursor / .codex / GEMINI.md / .github needed.
@@ -46,7 +46,7 @@
 - **Migration/opts**: no Docker; single-user local; storage SQLite + file-as-truth; `session.compact()`
   for context bloat. MCP-ready boundary; full MCP Gateway is P1, out of MVP.
 - **Framework interplay**: pi framework rules (`packages/*`) remain authoritative for framework
-  internals; product code follows the appended All-In-Agent section.
+  internals; product code follows the appended workflow-agent section.
 - **Workflow definition (MVP)**: hand-write the 3 graphs (`stress_test`/`red_line`/`regression`) in TS directly; the YAML→TS generator (Tech Design §5.2.1) implementation is deferred — the design/docs stay unchanged (user decision 2026-11-29).
 - **Workflow generator DSL (decided 2026-11-29, impl deferred)**: DSL design references [langgraph-declarative](https://github.com/pjasielski/langgraph-declarative) (Python) — YAML declares structure (nodes/edges/conditional router/state reducers), a registry maps node+router names to functions, a compiler wires them into a LangGraph `StateGraph` (structure=config, behaviour=code). TS prototype plan (approved, not started): minimal MVP compiler `compileWorkflow(spec, registry) → CompiledStateGraph`; YAML = `name`/`entry`/`nodes(id+function)`/`edges(from/to or from/router/branches)`; Node 24 erasable TS, deps `@langchain/langgraph@1.7.5` + `yaml`; no TypeBox/timeout/retry/tools in the prototype. Verdict: build own (no third-party TS compiler fits); reference `langgraph-gen` for TS code-gen + `langgraph-declarative` for DSL.
 - **Packaging / desktop (P1)**: reuse pi's runtime & interfaces (thin Web UI + CLI/rpc); no separate Electron/Tauri desktop app (user 2026-11-29).
