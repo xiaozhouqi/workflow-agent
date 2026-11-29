@@ -200,7 +200,7 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│  接入层   Web / CLI / 工单 / CI 触发（<camera-test-assistant> 对外接口）        │
+│  接入层   Web / CLI / 工单 / CI 触发（<workflow> 对外接口）        │
 └──────────────┬───────────────────────────────────────────────────────────┘
                │  submit(task)
 ┌──────────────▼───────────────────────────────────────────────────────────┐
@@ -253,7 +253,7 @@
 ### 4.4 运行期物理视图
 
 ```
-camera-test-assistant 进程（控制平面 + 同进程最薄本地 Web UI，可选独立 worker）
+workflow 进程（控制平面 + 同进程最薄本地 Web UI，可选独立 worker）
  ├─ @langchain/langgraph  StateGraph + SQLite Checkpointer
  ├─ workflows/registry.ts  → 图注册表（压测/红线/回归）
  ├─ nodes/*                → 执行/判定/审批/诊断/报告 节点
@@ -623,7 +623,7 @@ tasks/{taskId}/
 ### 7.2 目录结构（MVP）
 
 ```
-camera-test-assistant/
+workflow/
 ├─ package.json                 # deps: @langchain/langgraph, @earendil-works/pi-coding-agent
 ├─ src/
 │  ├─ orchestration/
@@ -661,7 +661,7 @@ camera-test-assistant/
 
 > 
 > 设计里的 `.agents/skills/red-line-run/SKILL.md` 按 §2.4 对齐到真实技能目录 `.pi/skills/red-line-run/SKILL.md`；模板按真实模板目录 `.pi/prompts/` 放置，经 `DefaultResourceLoader` 自动装配。
-> camera-test-assistant/ 是独立项目（非 workspace 成员）：package.json 用 file:../packages/coding-agent 链接 @earendil-works/pi-coding-agent，改 pi 后需 npm run build 刷新 dist/。
+> workflow/ 是独立项目（非 workspace 成员）：package.json 用 file:../packages/coding-agent 链接 @earendil-works/pi-coding-agent，改 pi 后需 npm run build 刷新 dist/。
 
 ### 7.3 关键代码骨架（示意，真实 API）
 
