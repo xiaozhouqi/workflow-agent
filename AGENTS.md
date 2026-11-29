@@ -159,3 +159,56 @@ For release preparation, publishing, verification, or recovery, load and follow 
 ## User Override
 
 If the user's instructions conflict with any rule in this document, ask for explicit confirmation before overriding. Only then execute their instructions.
+
+# All-In-Agent — Build Instructions (appended per user request)
+
+> Appended to the pi framework's own `AGENTS.md` at the user's request. The `# Development Rules` section above governs the pi framework itself. This section governs building the **All-In-Agent** product that runs on top of / alongside the pi framework. Where this section conflicts with the development rules above for product code, this section and the linked PRD + Tech Design are authoritative for the product; the framework rules remain authoritative for pi framework internals (`packages/*`).
+
+## What this project is
+
+- **All-In-Agent**: an AI assistant that guides a novice user through a real business workflow. MVP is a  camera-domain test assistant: user submits a stability-test task, the assistant collects required  fields, validates them, runs the workflow with human-in-the-loop approvals, and reports results.
+- Authoritative scope (user-confirmed 2026-11-27): the **Tech Design** `agent_docs/tech-All-In-Agent.md`.  The PRD `agent_docs/PRD-All-In-Agent-MVP.md` provides product/vision background; its superseded specifics  (Electron-only control plane internals, mock-only WorkflowProvider, Enter-only confirmation) are  not the build target. Where they conflict, Tech Design wins.
+
+## Reference files (in this repo)
+
+- `agent_docs/PRD-All-In-Agent-MVP.md` — product requirements (background, product constraints)
+- `agent_docs/tech-All-In-Agent.md` — architecture/spec (authoritative build target)
+- `agent_docs/research-All-In-Agent.md` — framework-selection research (background)
+- `agent_docs/MEMORY.md` — decisions, progress, open questions (update after each session)
+- `agent_docs/REVIEW-CHECKLIST.md` - Checklist for reviewing changes to the All-In-Agent product (check after each generation)
+- `agent_docs/project_brief.md`, `agent_docs/tech_stack.md`, `agent_docs/testing.md`,  `agent_docs/code_patterns.md`, `agent_docs/product_requirements.md` — supporting setup docs
+
+## Target architecture (from Tech Design)
+
+- **Dual-plane**: LangGraph control plane (planning/orchestration/state/human-in-the-loop) + Pi  execution node (`piExecutionNode` anti-corruption layer wrapping the pi coding-agent SDK).
+- **3 workflows**: `stress_test`, `red_line` (stops at human review; NEVER auto-approve),  `regression`.
+- **Three-layer defense**: per-node timeout/retry -> `interrupt()` human-in-the-loop -> global  circuit breaker. Bounded (Tech Design §5.5): per-node retry max 2 + backoff (red-line exec 30min /  stress collect 20min timeouts); global steps <=30, wall time <=48h; N consecutive node failures trip  the circuit breaker -> task `failed` + partial report, then human takeover.
+- **Router is two-axis (Tech Design §5.1)**: (1) intent -> workflow, rules first (device table /  keywords / regex -> `stress_test` / `red_line` / `regression`), LLM classification as backfill;  (2) confidence only gates how much human confirmation is needed: >=0.9 -> build the task instance  directly, 0.6-0.9 -> clarify/confirm node (`interrupt()`, hangs without occupying the execution  flow), <0.6 -> `debug` (free Q&A / manual ticket). Confidence does NOT pick the workflow kind.
+- **Safety gate is separate from confidence**: `red_line` (and `stress_test` with online/production  risk) always require human approval, at any confidence level.
+- **Storage**: file-as-truth under `tasks/{taskId}/` + SQLite checkpointer; use the Tech Design  restore strategy; `session.compact()` when context grows.
+- **Where the agent loop adds value (Tech Design §5.6 — five value classes)**: requirement parsing  & parameterization, tool-chain orchestration & self-correction, result judging & root-cause  attribution, report generation & narrative, anomaly self-heal & review. Concretely LLM participates  via the router / clarify / stability-judge / root-cause / reporter nodes (§5.1, §6). There is no  "N roles in §6" list — §6 is workflow detail, not a role inventory.
+- **MVP interfaces**: single-process control plane with a thin local Web UI (submit form -> Router  result & workflow label -> `interrupt()` approval buttons -> report page) plus HTTP + CLI  submission; all three surface the same single-process backend.  `POST /tasks/{taskId}/review {decision, by}` resumes an `interrupt()`.
+- **Tool safety**: per-node `customTools` allowlist; no wide built-in tools; `tool_call` RBAC guard.
+- **Zero Pi modification (mandatory)**: `packages/*` in the pi monorepo stay untouched; product code  only adds new files outside `packages/*` (Tech Design §9). Never edit pi source, including inside  our own `camera-test-assistant/` (which lives beside, not inside, `packages/*`). `camera-test-assistant/` is a standalone project (not a workspace member): its `package.json` depends on `@earendil-works/pi-coding-agent` via `file:../packages/coding-agent`; after any pi change run `npm run build` to refresh `dist/`.
+
+## Build workflow (that the assistant must follow)
+
+1. Plan the smallest useful first feature and how to check it (informed by PRD P0 + Tech Design §7).
+2. Wait for the user's approval of that plan.
+3. Implement within the agreed scope; fix any failures in the agreed scope.
+4. Report what changed and what was actually checked — never claim checks you did not run.
+
+## Constraints from the PRD that still hold
+
+- Single-user local tool; no Docker; local SQLite + file-as-truth storage; audit log with PII  redaction (hash/summary) and source markers on tool returns.
+- TypeBox/JSON Schema output contract + structured error codes; TS strict.
+- Dev token usage: no hard ceiling, but log usage and raise a soft alert; fallback retry <=3 with  exponential backoff then an actionable prompt to the user; never auto-bypass a  `BUSINESS_RULE_REJECTED` outcome.
+- Provider strategy: API-first and switchable; self-host only if > ~2M tokens/day (unverified —  re-verify before relying on it); verify each provider's data retention policy before shipping.
+- Eval set of 8 scenarios carries the AI-check bar (see `agent_docs/testing.md`).
+
+## Open decisions / unknowns (record in MEMORY.md, do not invent answers)
+
+- LangGraph TS checkpointer: SQLite vs file-as-truth (Tech Design keeps both; details open).
+- Real provider API contract/auth/error mapping; target OS/signing/auto-update; MCP Gateway P1 boundary.
+- Tech Design 附录 B external URLs were unverified at authoring time (sandbox had no internet).
+- Pricing/quota/retention/preview-status facts: **Last verified 2026-11-27**. 
